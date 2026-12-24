@@ -153,7 +153,7 @@ async fn obey(
                 .map_err(said)?;
             let mut all = vec![];
             while let Some((_, answer)) = futures_util::StreamExt::next(&mut acks).await {
-                all.push(answer.map_or_else(|_| "nothing".into(), |answer| answer));
+                all.push(answer.unwrap_or_else(|_| "nothing".into()));
             }
             json!(all)
         }
